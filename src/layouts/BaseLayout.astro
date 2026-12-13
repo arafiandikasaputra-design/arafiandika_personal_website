@@ -7,11 +7,19 @@ import { SITE } from '../consts';
 interface Props {
   title?: string;
   description?: string;
+  /** Path atau URL gambar untuk OpenGraph/Twitter (opsional) */
+  image?: string;
+  ogType?: 'website' | 'article';
 }
 
-const { title, description = SITE.description } = Astro.props;
-const fullTitle = title ? `${title} — ${SITE.name}` : SITE.name;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const { title, description = SITE.description, image, ogType = 'website' } = Astro.props;
+
+const fullTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+
+const base = Astro.site ?? Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, base).href;
+const imageUrl = image ? new URL(image, base).href : undefined;
+const rssUrl = new URL('/rss.xml', base).href;
 ---
 
 <!doctype html>
@@ -21,13 +29,28 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content="#F7F5F0" />
+    <link rel="canonical" href={canonical} />
 
-    <meta property="og:type" content="website" />
+    <!-- OpenGraph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="id_ID" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    {canonical && <meta property="og:url" content={canonical} />}
-    <meta name="theme-color" content="#F7F5F0" />
+    <meta property="og:url" content={canonical} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+
+    <!-- Feed & sitemap -->
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href={rssUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
