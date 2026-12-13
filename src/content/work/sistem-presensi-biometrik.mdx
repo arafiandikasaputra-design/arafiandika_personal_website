@@ -1,0 +1,43 @@
+---
+title: 'Sistem Presensi Biometrik FaceNet & Anti-Spoofing'
+description: 'Aplikasi web presensi pegawai real-time dengan validasi biometrik multi-sudut dan deteksi liveness untuk mencegah manipulasi kehadiran.'
+year: '2026'
+role: 'Team Lead & Fullstack Developer'
+category: 'Case Study'
+stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'Prisma', 'Python FastAPI', 'FaceNet']
+repoUrl: 'https://github.com/arafiandikasaputra-design/sistem-presensi-wajah'
+featured: true
+order: 1
+---
+
+## Tantangan
+
+Presensi digital hanya berguna jika kehadirannya bisa dipercaya. Dua celah yang paling sering muncul adalah titip absen dan spoofing: menempelkan foto atau memutar video wajah orang lain di depan kamera. Pengenalan wajah yang hanya mencocokkan gambar tidak cukup, karena foto yang bagus pun bisa lolos.
+
+Proyek ini mencoba menutup kedua celah itu dalam satu alur: wajah harus **cocok** dengan data pegawai, dan wajah itu harus **hidup**, bukan gambar.
+
+## Arsitektur
+
+Sistem dibagi menjadi dua bagian yang berbicara lewat API.
+
+- **Aplikasi web**: Next.js (App Router) dengan TypeScript dan Tailwind CSS. Prisma dan PostgreSQL menyimpan data pegawai, shift, dan riwayat presensi.
+- **Layanan AI**: microservice Python FastAPI yang menjalankan FaceNet untuk pengenalan wajah dan deteksi liveness untuk anti-spoofing.
+
+Pemisahan ini menjaga model biometrik tetap di ekosistem Python, sementara aplikasi web fokus pada antarmuka, data, dan aturan presensi. Keduanya bisa dikembangkan dan diuji terpisah oleh anggota tim yang berbeda.
+
+## Fitur Utama
+
+- **Pendaftaran wajah multi-sudut.** Wajah pegawai direkam dari beberapa sudut lewat kamera peramban (`getUserMedia`), sehingga data acuan lebih tahan terhadap perubahan posisi kepala.
+- **Anti-spoofing real-time.** Setiap percobaan presensi melewati pemeriksaan liveness sebelum dicatat.
+- **Dashboard shift dan riwayat.** Pegawai dan admin bisa melihat jadwal shift serta riwayat kehadiran.
+
+## Peran Saya
+
+Saya memimpin tim dan ikut mengerjakan sisi fullstack. Dua hal yang menjadi tanggung jawab utama:
+
+1. **Merancang biometric camera pipeline**: alur dari pengambilan gambar lewat kamera peramban sampai gambar siap diproses layanan AI.
+2. **Mengoordinasikan integrasi tim**: menyatukan aplikasi web dan layanan AI agar kontrak antar-bagiannya jelas dan alur presensi berjalan dari ujung ke ujung.
+
+## Catatan
+
+Proyek ini berupa studi kasus tim. Kode sumbernya tersedia di repositori GitHub lewat tombol *Source Code* di atas.
