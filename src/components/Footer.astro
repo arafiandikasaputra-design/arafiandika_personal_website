@@ -1,11 +1,29 @@
 ---
-import { SITE } from '../consts';
+import { SITE, SOCIAL_LINKS } from '../consts';
+
 const year = new Date().getFullYear();
+const links = [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.rss];
 ---
 
 <footer class="border-t-strong">
-  <div class="wrap flex flex-col gap-2 py-8 md:flex-row md:items-center md:justify-between">
+  <div class="wrap flex flex-col gap-4 py-8 md:flex-row md:items-center md:justify-between">
     <p class="label-mono">© {year} {SITE.name}</p>
-    <p class="label-mono">Dibangun dengan Astro</p>
+
+    <ul class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Tautan sosial">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class="label-mono underline decoration-accent decoration-2 underline-offset-4 hover:text-ink"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </footer>

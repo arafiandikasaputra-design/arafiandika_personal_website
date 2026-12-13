@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkItem from '../components/WorkItem.astro';
 import PostItem from '../components/PostItem.astro';
+import { SITE } from '../consts';
 import { getFeaturedWork, getPublishedPosts } from '../utils/content';
 
 const featuredWork = await getFeaturedWork(3);
@@ -12,11 +13,13 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
   <section class="wrap py-16 md:py-28">
     <p class="label-mono">Halo, saya</p>
     <h1 class="mt-4 max-w-4xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
-      Nama Kamu<span class="text-accent">.</span><br />
-      Peran utama kamu di sini.
+      {SITE.name}<span class="text-accent">.</span>
+      <span class="mt-3 block text-3xl font-medium md:text-5xl">{SITE.tagline}.</span>
     </h1>
-    <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-      Sambutan singkat 2–3 kalimat akan ditulis di sini. Placeholder untuk Tahap 1.
+    <p class="mt-8 max-w-xl text-lg leading-relaxed text-muted">
+      Saya sedang mendalami pengembangan aplikasi web dan mobile secara fullstack. Fokusnya membangun solusi
+      digital yang rapi, fungsional, dan nyaman dipakai. Prosesnya saya dokumentasikan lewat tulisan, supaya
+      apa yang saya pelajari bisa dibaca ulang, termasuk oleh saya sendiri.
     </p>
     <div class="mt-10 flex flex-wrap gap-4">
       <a
