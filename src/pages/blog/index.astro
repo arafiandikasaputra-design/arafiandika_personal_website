@@ -1,6 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import PostItem from '../../components/PostItem.astro';
+import { getPublishedPosts, getUniqueTags } from '../../utils/content';
+
+const posts = await getPublishedPosts();
+const tags = getUniqueTags(posts);
+
+const filterBtn =
+  'rounded-full border-[1.5px] border-ink bg-paper px-3 py-1 font-mono text-xs uppercase tracking-wider transition-colors hover:bg-accent hover:text-ink aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:hover:bg-ink aria-pressed:hover:text-paper';
 ---
 
 <BaseLayout title="Blog" description="Arsip tulisan dan catatan pemikiran.">
@@ -9,7 +17,67 @@ import PageHeader from '../../components/PageHeader.astro';
     title="Blog"
     intro="Arsip tulisan jangka panjang: catatan, pemikiran, dan pelajaran."
   />
-  <section class="wrap py-12">
-    <p class="border border-dashed border-line p-8 text-muted">Daftar artikel akan tampil di sini.</p>
-  </section>
+
+  {
+    posts.length > 0 ? (
+      <>
+        <div class="wrap pt-8">
+          <p class="label-mono mb-3">Filter tag</p>
+          <div id="tag-filter" role="group" aria-label="Filter tulisan berdasarkan tag" class="flex flex-wrap gap-2">
+            <button type="button" data-tag="" aria-pressed="true" class={filterBtn}>Semua</button>
+            {tags.map((tag) => (
+              <button type="button" data-tag={tag} aria-pressed="false" class={filterBtn}>{tag}</button>
+            ))}
+          </div>
+          <p id="filter-status" class="label-mono mt-4" aria-live="polite" />
+        </div>
+
+        <section class="wrap py-8 pb-16">
+          <ul class="list-rules border-t-strong border-b-strong">
+            {posts.map((entry) => <PostItem entry={entry} />)}
+          </ul>
+        </section>
+      </>
+    ) : (
+      <section class="wrap py-12">
+        <p class="border border-dashed border-line p-8 text-muted">Belum ada tulisan.</p>
+      </section>
+    )
+  }
 </BaseLayout>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('#tag-filter button'));
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post]'));
+  const status = document.getElementById('filter-status');
+
+  function apply(tag: string) {
+    let visible = 0;
+
+    items.forEach((item) => {
+      const tags: string[] = JSON.parse(item.dataset.tags ?? '[]');
+      const show = tag === '' || tags.includes(tag);
+      item.hidden = !show;
+      if (show) visible++;
+    });
+
+    buttons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String((btn.dataset.tag ?? '') === tag));
+    });
+
+    if (status) {
+      status.textContent = tag ? `${visible} tulisan dengan tag “${tag}”` : `${visible} tulisan`;
+    }
+
+    const url = new URL(window.location.href);
+    if (tag) url.searchParams.set('tag', tag);
+    else url.searchParams.delete('tag');
+    history.replaceState(null, '', url);
+  }
+
+  buttons.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset.tag ?? '')));
+
+  // Dukung tautan langsung, mis. /blog?tag=Catatan
+  const initial = new URLSearchParams(window.location.search).get('tag') ?? '';
+  apply(buttons.some((btn) => btn.dataset.tag === initial) ? initial : '');
+</script>

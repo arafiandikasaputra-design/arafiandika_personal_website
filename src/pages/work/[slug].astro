@@ -1,0 +1,103 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Pill from '../../components/Pill.astro';
+import Prose from '../../components/Prose.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { entry } = Astro.props;
+const { title, description, year, role, category, stack, liveUrl, repoUrl } = entry.data;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="wrap max-w-3xl py-12 md:py-16">
+    <a
+      href="/work"
+      class="label-mono underline decoration-accent decoration-2 underline-offset-4 hover:text-ink"
+    >
+      ← Kembali ke Work
+    </a>
+
+    <header class="mt-8">
+      <div class="flex items-center gap-3">
+        <Pill tone={category === 'Commercial' ? 'accent' : 'outline'}>{category}</Pill>
+        <span class="label-mono">{year}</span>
+      </div>
+      <h1 class="mt-4 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+        {title}<span class="text-accent">.</span>
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted">{description}</p>
+
+      <dl class="mt-10 grid gap-x-8 gap-y-6 border-t-strong border-b-strong py-6 sm:grid-cols-3">
+        <div>
+          <dt class="label-mono">Role</dt>
+          <dd class="mt-1 font-medium">{role}</dd>
+        </div>
+        <div>
+          <dt class="label-mono">Year</dt>
+          <dd class="mt-1 font-medium">{year}</dd>
+        </div>
+        <div>
+          <dt class="label-mono">Category</dt>
+          <dd class="mt-1 font-medium">{category}</dd>
+        </div>
+        <div class="sm:col-span-3">
+          <dt class="label-mono">Stack</dt>
+          <dd class="mt-2">
+            <ul class="flex flex-wrap gap-2">
+              {stack.map((tech) => <li><Pill tone="outline">{tech}</Pill></li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+
+      {
+        (liveUrl || repoUrl) && (
+          <div class="mt-6 flex flex-wrap gap-4">
+            {liveUrl && (
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="border-strong bg-ink px-5 py-2.5 font-mono text-sm uppercase tracking-wider text-paper transition-colors hover:bg-accent hover:text-ink"
+              >
+                Live Demo ↗
+              </a>
+            )}
+            {repoUrl && (
+              <a
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="border-strong px-5 py-2.5 font-mono text-sm uppercase tracking-wider transition-colors hover:bg-ink hover:text-paper"
+              >
+                Source Code ↗
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="mt-12">
+      <Prose><Content /></Prose>
+    </div>
+
+    <div class="mt-16 border-t-strong pt-8">
+      <a
+        href="/work"
+        class="inline-block border-strong px-5 py-2.5 font-mono text-sm uppercase tracking-wider transition-colors hover:bg-ink hover:text-paper"
+      >
+        ← Semua proyek
+      </a>
+    </div>
+  </article>
+</BaseLayout>

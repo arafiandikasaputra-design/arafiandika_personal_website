@@ -1,7 +1,15 @@
 # CHANGELOG
 
+## [Tahap 2] Content Collections, Dynamic Pages & Tag Filtering
+- Content Layer API: koleksi `work` dan `blog` (`src/content.config.ts`, glob loader)
+- Halaman `/work`, `/work/[slug]`, `/blog`, `/blog/[slug]` dengan data nyata
+- Filter tag blog (vanilla JS, instan, mendukung `?tag=`), estimasi waktu baca
+- Komponen baru: Pill, WorkItem, PostItem, Prose; utilitas `list-rules`, `.prose-editorial`
+- Home menampilkan Selected Work (`featured`) dan 3 tulisan terbaru
+- 4 konten sampel `.mdx`
+
 ## [Tahap 1] Project Initialization & Base Layout
-- Inisialisasi Astro (minimal, TS strict), Tailwind CSS v4, `@tailwindcss/typography`, dan `@astrojs/mdx`.
-- Konfigurasi Design System: token warna (`paper`, `ink`, `muted`, `accent`, `line`), pasangan font Google Fonts, dan utility garis tegas `1.5px`.
-- Pembuatan `BaseLayout.astro`, `Navbar.astro` (indikator halaman aktif + menu mobile responsif), `Footer.astro`, dan `PageHeader.astro`.
-- Pembuatan halaman placeholder multi-page: Home (`/`), Work (`/work`), Blog (`/blog`), dan About (`/about`).
+- Inisialisasi Astro (minimal, TS strict), Tailwind v4, Typography, MDX
+- Design system: token warna, font, utility garis tegas
+- BaseLayout, Navbar (aktif + mobile), Footer, PageHeader
+- Placeholder halaman: Home, Work, Blog, About

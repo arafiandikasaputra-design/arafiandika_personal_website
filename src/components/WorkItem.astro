@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Pill from './Pill.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { entry } = Astro.props;
+const { title, description, year, role, category, stack } = entry.data;
+---
+
+<li>
+  <a
+    href={`/work/${entry.id}`}
+    class="group grid gap-x-8 gap-y-4 px-4 py-8 transition-colors hover:bg-surface md:grid-cols-[10rem_1fr] md:px-6"
+  >
+    <div class="flex flex-row flex-wrap items-center gap-3 md:flex-col md:items-start md:gap-2">
+      <span class="label-mono">{year}</span>
+      <Pill tone={category === 'Commercial' ? 'accent' : 'outline'}>{category}</Pill>
+      <span class="label-mono normal-case tracking-normal">{role}</span>
+    </div>
+
+    <div>
+      <h3 class="font-display text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+        {title}
+        <span
+          aria-hidden="true"
+          class="ml-1 inline-block font-mono text-accent transition-transform group-hover:translate-x-1"
+        >→</span>
+      </h3>
+      <p class="mt-3 max-w-2xl leading-relaxed text-muted">{description}</p>
+      <ul class="mt-4 flex flex-wrap gap-2" aria-label="Teknologi yang digunakan">
+        {stack.map((tech) => <li><Pill tone="soft">{tech}</Pill></li>)}
+      </ul>
+    </div>
+  </a>
+</li>

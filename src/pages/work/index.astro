@@ -1,15 +1,27 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import WorkItem from '../../components/WorkItem.astro';
+import { getSortedWork } from '../../utils/content';
+
+const projects = await getSortedWork();
 ---
 
-<BaseLayout title="Work" description="Riwayat pekerjaan dan proyek terpilih.">
+<BaseLayout title="Work" description="Proyek pilihan: komersial dan studi kasus.">
   <PageHeader
-    eyebrow="Karir & Proyek"
+    eyebrow="Karya"
     title="Work"
-    intro="Riwayat pekerjaan dan proyek yang telah diselesaikan."
+    intro="Proyek pilihan, baik komersial maupun studi kasus. Riwayat karir formal ada di LinkedIn (lihat halaman About)."
   />
   <section class="wrap py-12">
-    <p class="border border-dashed border-line p-8 text-muted">Daftar pengalaman dan proyek akan tampil di sini.</p>
+    {
+      projects.length > 0 ? (
+        <ul class="list-rules border-t-strong border-b-strong">
+          {projects.map((entry) => <WorkItem entry={entry} />)}
+        </ul>
+      ) : (
+        <p class="border border-dashed border-line p-8 text-muted">Belum ada proyek.</p>
+      )
+    }
   </section>
 </BaseLayout>

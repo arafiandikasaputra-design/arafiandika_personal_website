@@ -77,3 +77,33 @@
   text-transform: uppercase;
   color: var(--color-muted);
 }
+/* ---------- Tahap 2 ---------- */
+
+/* Pemisah halus antar item daftar; hanya antar item yang terlihat (aman untuk filter tag) */
+@utility list-rules {
+  & > li:not([hidden]) ~ li:not([hidden]) {
+    border-top: 1px solid var(--color-line);
+  }
+}
+
+/* Warna tipografi artikel (dipakai bersama `prose` dari @tailwindcss/typography) */
+@layer components {
+  .prose-editorial {
+    --tw-prose-body: var(--color-ink);
+    --tw-prose-headings: var(--color-ink);
+    --tw-prose-lead: var(--color-muted);
+    --tw-prose-links: var(--color-ink);
+    --tw-prose-bold: var(--color-ink);
+    --tw-prose-counters: var(--color-muted);
+    --tw-prose-bullets: var(--color-accent);
+    --tw-prose-hr: var(--color-ink);
+    --tw-prose-quotes: var(--color-ink);
+    --tw-prose-quote-borders: var(--color-accent);
+    --tw-prose-captions: var(--color-muted);
+    --tw-prose-code: var(--color-ink);
+    --tw-prose-pre-code: var(--color-paper);
+    --tw-prose-pre-bg: var(--color-ink);
+    --tw-prose-th-borders: var(--color-ink);
+    --tw-prose-td-borders: var(--color-line);
+  }
+}

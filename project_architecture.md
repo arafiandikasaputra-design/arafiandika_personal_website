@@ -1,29 +1,37 @@
-# ARCHITECTURE (Tahap 1)
+# ARCHITECTURE
 
-## Tech Stack
-- **Framework:** Astro (SSG)
-- **Bahasa:** TypeScript (Strict)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`) + `@tailwindcss/typography`
-- **Konten:** MDX (`@astrojs/mdx`)
+## Stack
+Astro (SSG) · TypeScript strict · Tailwind CSS v4 (`@tailwindcss/vite`) · `@tailwindcss/typography` · `@astrojs/mdx`
 
-## Struktur Direktori
-- `src/consts.ts`: konfigurasi situs & daftar navigasi (satu sumber kebenaran)
+## Struktur
+- `src/consts.ts`: konfigurasi situs & daftar navigasi
+- `src/content.config.ts`: skema Content Collections (`work`, `blog`) dengan `glob` loader
+- `src/content/{work,blog}/*.mdx`: konten
+- `src/utils/content.ts`: query koleksi (artikel terbit, proyek terurut/featured, tag unik)
+- `src/utils/format.ts`: `formatDate` (id-ID, UTC) dan `readingTime` (200 wpm)
 - `src/layouts/BaseLayout.astro`: head/SEO dasar, font, skip-link, Navbar, Footer
-- `src/components/`: `Navbar.astro` (indikator aktif + menu mobile), `Footer.astro`, `PageHeader.astro`
-- `src/styles/global.css`: design tokens (`@theme`) dan utility: `border-strong`, `border-b-strong`, `border-t-strong`, `wrap`, `label-mono`
-- `src/pages/`: `/`, `/work`, `/blog`, `/about`
-- `src/content/{work,blog}`: disiapkan untuk Content Collections (Tahap 2)
+- `src/components/`: Navbar, Footer, PageHeader, Pill, WorkItem, PostItem, Prose
+- `src/styles/global.css`: design tokens (`@theme`), utility (`border-strong`, `wrap`, `label-mono`, `list-rules`), warna `.prose-editorial`
+- `src/pages/`: `/`, `/work`, `/work/[slug]`, `/blog`, `/blog/[slug]`, `/about`
 
-## Design System
-| Token | Nilai | Keterangan |
-|---|---|---|
-| `paper` | `#F7F5F0` | Latar utama (Warm Off-White) |
-| `surface` | `#EFECE6` | Latar kartu / permukaan sekunder |
-| `ink` | `#141413` | Teks utama & garis struktur |
-| `muted` | `#575550` | Teks sekunder / metadata |
-| `accent` | `#E04F33` | Warna aksen tunggal (Terracotta) |
-| `line` | `#D6D2C8` | Garis pemisah halus |
-| Heading / Body / Meta | Space Grotesk / Plus Jakarta Sans / JetBrains Mono | Pasangan font editorial & teknis |
+## Alur data (Tahap 2)
+1. Frontmatter divalidasi Zod di `content.config.ts`.
+2. Halaman memakai helper di `utils/content.ts` (draft otomatis tersaring).
+3. Halaman detail dibuat statis lewat `getStaticPaths()` dengan `slug = entry.id` (nama file).
+4. Filter tag blog: tiap `PostItem` membawa `data-tags` (JSON); skrip vanilla di `blog/index.astro` menyembunyikan/menampilkan item, mengatur `aria-pressed`, dan menyinkronkan `?tag=` di URL.
 
-- **Aturan Visual:** Garis struktur `1.5px` `#141413`. Tanpa *typing effect*, gradasi generik, atau *blurry shadow*.
-- **Catatan Aksesibilitas:** Aksen `#E04F33` di atas latar `paper` memiliki rasio kontras sekitar 3.5:1, sehingga dipakai untuk elemen besar/non-teks (garis bawah aktif, titik brand, bar menu). Teks ukuran kecil tetap memakai `ink` atau `muted`.
+## Design system
+| Token | Nilai |
+|---|---|
+| paper | #F7F5F0 |
+| surface | #EFECE6 |
+| ink | #141413 |
+| muted | #575550 |
+| accent | #E04F33 (aksen tunggal) |
+| line | #D6D2C8 |
+| Heading / Body / Meta | Space Grotesk / Plus Jakarta Sans / JetBrains Mono |
+
+Garis struktur 1.5px #141413. Tanpa typing effect, gradasi, atau blurry shadow.
+
+## Catatan aksesibilitas
+Aksen #E04F33 di atas paper berkontras sekitar 3.5:1, jadi dipakai untuk elemen besar/non-teks atau dengan teks ink di atasnya. Teks kecil memakai ink/muted.

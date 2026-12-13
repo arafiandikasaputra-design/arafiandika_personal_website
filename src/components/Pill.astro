@@ -1,0 +1,24 @@
+---
+interface Props {
+  tone?: 'outline' | 'accent' | 'soft';
+  class?: string;
+}
+
+const { tone = 'outline', class: className } = Astro.props;
+
+const tones = {
+  outline: 'border-ink text-ink',
+  accent: 'border-ink bg-accent text-ink',
+  soft: 'border-line text-muted',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center rounded-full border-[1.5px] px-2.5 py-0.5 font-mono text-[0.7rem] uppercase leading-5 tracking-wider',
+    tones[tone],
+    className,
+  ]}
+>
+  <slot />
+</span>
