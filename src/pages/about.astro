@@ -1,15 +1,98 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { SOCIAL_LINKS } from '../consts';
+
+const contacts = [
+  { ...SOCIAL_LINKS.linkedin, note: 'Riwayat pendidikan & pengalaman formal' },
+  { ...SOCIAL_LINKS.github, note: 'Kode dan proyek publik' },
+  { ...SOCIAL_LINKS.email, note: 'Untuk proyek freelance & kolaborasi' },
+];
+
+const colophon = [
+  { label: 'Framework', value: 'Astro (static site generation)' },
+  { label: 'Styling', value: 'Tailwind CSS v4' },
+  { label: 'Konten', value: 'MDX dengan Astro Content Collections' },
+  { label: 'Tipografi', value: 'Space Grotesk, Plus Jakarta Sans, dan JetBrains Mono' },
+];
 ---
 
-<BaseLayout title="About" description="Cerita latar belakang, prinsip kerja, dan kontak.">
+<BaseLayout title="About" description="Perjalanan belajar, tautan profesional, dan cara menghubungi arafiandika.">
   <PageHeader
     eyebrow="Profil"
     title="About"
-    intro="Cerita latar belakang, prinsip kerja, dan cara menghubungi saya."
+    intro="Siapa di balik website ini, ke mana saya bisa dihubungi, dan bagaimana situs ini dibuat."
   />
-  <section class="wrap py-12">
-    <p class="border border-dashed border-line p-8 text-muted">Konten profil akan tampil di sini.</p>
-  </section>
+
+  <div class="wrap">
+    <!-- 01 Tentang Saya -->
+    <section class="grid gap-4 py-12 md:grid-cols-[10rem_1fr] md:gap-8">
+      <h2 class="label-mono">01 / Tentang Saya</h2>
+      <div class="max-w-2xl space-y-5 text-lg leading-relaxed">
+        <p>
+          Saya Web &amp; Mobile Developer yang masih aktif belajar. Ketertarikan saya ada di pengembangan
+          fullstack: dari antarmuka yang bersih sampai logika di belakangnya, untuk web maupun mobile.
+        </p>
+        <p>
+          Saya senang membangun proyek yang benar-benar berfungsi, lalu merapikannya sedikit demi sedikit.
+          Website ini adalah rumah bagi portofolio dan catatan belajar saya, tempat proses itu terdokumentasi.
+        </p>
+        <p>
+          Saya terbuka untuk proyek freelance maupun kolaborasi. Riwayat pendidikan dan pengalaman formal
+          bisa dilihat di LinkedIn.
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 Terhubung & Kontak -->
+    <section class="grid gap-4 border-t-strong py-12 md:grid-cols-[10rem_1fr] md:gap-8">
+      <h2 class="label-mono">02 / Terhubung &amp; Kontak</h2>
+      <ul class="list-rules border-t-strong border-b-strong">
+        {
+          contacts.map((contact) => (
+            <li>
+              <a
+                href={contact.href}
+                target={contact.external ? '_blank' : undefined}
+                rel={contact.external ? 'noopener noreferrer' : undefined}
+                class="group flex flex-col gap-2 px-4 py-5 transition-colors hover:bg-surface sm:flex-row sm:items-baseline sm:justify-between md:px-6"
+              >
+                <span>
+                  <span class="font-display text-xl font-bold">
+                    {contact.label}
+                    <span
+                      aria-hidden="true"
+                      class="ml-1 inline-block text-accent transition-transform group-hover:translate-x-1"
+                    >↗</span>
+                  </span>
+                  <span class="mt-1 block text-sm text-muted">{contact.note}</span>
+                </span>
+                <span class="label-mono normal-case tracking-normal">{contact.handle}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- 03 Colophon -->
+    <section class="grid gap-4 border-t-strong py-12 md:grid-cols-[10rem_1fr] md:gap-8">
+      <h2 class="label-mono">03 / Colophon</h2>
+      <div class="max-w-2xl">
+        <p class="text-lg leading-relaxed">
+          Situs ini dibuat sederhana dan ringan: halaman statis yang cepat dibuka, tanpa JavaScript berlebih.
+        </p>
+        <ul class="list-rules mt-6 border-t-strong border-b-strong">
+          {
+            colophon.map((item) => (
+              <li class="flex flex-col gap-1 py-4 sm:flex-row sm:gap-8">
+                <span class="label-mono sm:w-28 sm:shrink-0">{item.label}</span>
+                <span>{item.value}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
