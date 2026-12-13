@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+---
+
+<BaseLayout title="Blog" description="Arsip tulisan dan catatan pemikiran.">
+  <PageHeader
+    eyebrow="Tulisan"
+    title="Blog"
+    intro="Arsip tulisan jangka panjang: catatan, pemikiran, dan pelajaran."
+  />
+  <section class="wrap py-12">
+    <p class="border border-dashed border-line p-8 text-muted">Daftar artikel akan tampil di sini.</p>
+  </section>
+</BaseLayout>

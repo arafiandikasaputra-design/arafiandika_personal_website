@@ -1,0 +1,105 @@
+---
+import { NAV_LINKS, SITE } from '../consts';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-50 border-b-strong bg-paper">
+  <nav aria-label="Navigasi utama" class="wrap flex h-16 items-center justify-between">
+    <a href="/" class="font-display text-xl font-bold tracking-tight">
+      {SITE.brand}<span class="text-accent">.</span>
+    </a>
+
+    <!-- Desktop -->
+    <ul class="hidden items-center gap-8 md:flex">
+      {
+        NAV_LINKS.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <li>
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'border-b-[3px] py-1 font-mono text-sm uppercase tracking-wider transition-colors',
+                  active
+                    ? 'border-accent font-medium text-ink'
+                    : 'border-transparent text-muted hover:border-ink hover:text-ink',
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <!-- Tombol mobile -->
+    <button
+      id="nav-toggle"
+      type="button"
+      class="border-strong px-3 py-1.5 font-mono text-xs uppercase tracking-wider md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span id="nav-toggle-label">Menu</span>
+    </button>
+  </nav>
+
+  <!-- Menu mobile -->
+  <div id="mobile-menu" hidden class="border-t-strong bg-paper md:hidden">
+    <ul class="wrap py-2">
+      {
+        NAV_LINKS.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <li class="border-b border-line last:border-b-0">
+              <a
+                href={link.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'flex items-center justify-between border-l-[6px] py-4 pl-4 font-display text-2xl font-semibold',
+                  active ? 'border-accent text-ink' : 'border-transparent text-muted',
+                ]}
+              >
+                {link.label}
+                <span aria-hidden="true" class="font-mono text-base">→</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle') as HTMLButtonElement | null;
+  const menu = document.getElementById('mobile-menu');
+  const label = document.getElementById('nav-toggle-label');
+
+  function setOpen(open: boolean) {
+    if (!toggle || !menu || !label) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    label.textContent = open ? 'Tutup' : 'Menu';
+  }
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  window.matchMedia('(min-width: 48rem)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
+  });
+</script>

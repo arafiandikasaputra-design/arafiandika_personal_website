@@ -1,0 +1,17 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+}
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<header class="wrap pb-10 pt-14 md:pb-14 md:pt-20">
+  <p class="label-mono">{eyebrow}</p>
+  <h1 class="mt-3 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+    {title}<span class="text-accent">.</span>
+  </h1>
+  {intro && <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
+</header>
+<div class="wrap"><hr class="border-0 border-t-[1.5px] border-ink" /></div>

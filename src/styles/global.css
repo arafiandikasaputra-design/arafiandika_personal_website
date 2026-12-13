@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-paper: #F7F5F0;
+  --color-surface: #EFECE6;
+  --color-ink: #141413;
+  --color-muted: #575550;
+  --color-accent: #E04F33;
+  --color-line: #D6D2C8;
+
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+/* ---------- Utilities kustom ---------- */
+
+/* Garis struktur tegas 1.5px */
+@utility border-strong {
+  border: 1.5px solid var(--color-ink);
+}
+@utility border-b-strong {
+  border-bottom: 1.5px solid var(--color-ink);
+}
+@utility border-t-strong {
+  border-top: 1.5px solid var(--color-ink);
+}
+
+/* Pembungkus konten halaman */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 64rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 48rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Label / metadata bergaya mono */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}

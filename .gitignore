@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Catatan & draf pribadi agar tidak ikut ter-push ke GitHub
+private_notes/
+*.secret.md
+.env.local

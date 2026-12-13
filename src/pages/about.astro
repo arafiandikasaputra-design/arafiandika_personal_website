@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout title="About" description="Cerita latar belakang, prinsip kerja, dan kontak.">
+  <PageHeader
+    eyebrow="Profil"
+    title="About"
+    intro="Cerita latar belakang, prinsip kerja, dan cara menghubungi saya."
+  />
+  <section class="wrap py-12">
+    <p class="border border-dashed border-line p-8 text-muted">Konten profil akan tampil di sini.</p>
+  </section>
+</BaseLayout>

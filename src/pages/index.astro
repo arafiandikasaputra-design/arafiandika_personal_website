@@ -1,16 +1,54 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <section class="wrap py-16 md:py-28">
+    <p class="label-mono">Halo, saya</p>
+    <h1 class="mt-4 max-w-4xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
+      Nama Kamu<span class="text-accent">.</span><br />
+      Peran utama kamu di sini.
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+      Sambutan singkat 2–3 kalimat akan ditulis di sini. Placeholder untuk Tahap 1.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a
+        href="/work"
+        class="border-strong bg-ink px-6 py-3 font-mono text-sm uppercase tracking-wider text-paper transition-colors hover:bg-accent hover:text-ink"
+      >
+        Lihat karya
+      </a>
+      <a
+        href="/about"
+        class="border-strong px-6 py-3 font-mono text-sm uppercase tracking-wider transition-colors hover:bg-ink hover:text-paper"
+      >
+        Tentang saya
+      </a>
+    </div>
+  </section>
+
+  <section class="border-t-strong">
+    <div class="wrap py-12 md:py-16">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 class="font-display text-2xl font-bold md:text-3xl">Selected Work</h2>
+        <a href="/work" class="label-mono underline decoration-accent decoration-2 underline-offset-4 hover:text-ink">
+          Lihat semua →
+        </a>
+      </div>
+      <p class="mt-6 border border-dashed border-line p-8 text-muted">Konten karya pilihan akan tampil di sini.</p>
+    </div>
+  </section>
+
+  <section class="border-t-strong">
+    <div class="wrap py-12 md:py-16">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 class="font-display text-2xl font-bold md:text-3xl">Latest Writing</h2>
+        <a href="/blog" class="label-mono underline decoration-accent decoration-2 underline-offset-4 hover:text-ink">
+          Baca semua →
+        </a>
+      </div>
+      <p class="mt-6 border border-dashed border-line p-8 text-muted">Tiga tulisan terbaru akan tampil di sini.</p>
+    </div>
+  </section>
+</BaseLayout>
