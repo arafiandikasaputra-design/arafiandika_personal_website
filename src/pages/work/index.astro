@@ -16,7 +16,7 @@ const projects = await getSortedWork();
   <section class="wrap py-12">
     {
       projects.length > 0 ? (
-        <ul class="list-rules border-t-strong border-b-strong">
+        <ul class="work-list list-rules border-t-strong border-b-strong">
           {projects.map((entry) => <WorkItem entry={entry} />)}
         </ul>
       ) : (

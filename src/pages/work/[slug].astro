@@ -19,10 +19,7 @@ const { Content } = await render(entry);
 
 <BaseLayout title={title} description={description}>
   <article class="wrap max-w-3xl py-12 md:py-16">
-    <a
-      href="/work"
-      class="label-mono underline decoration-accent decoration-2 underline-offset-4 hover:text-ink"
-    >
+    <a href="/work" class="label-mono link-ink transition-colors hover:text-ink">
       ← Kembali ke Work
     </a>
 
@@ -67,7 +64,7 @@ const { Content } = await render(entry);
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="border-strong bg-ink px-5 py-2.5 font-mono text-sm uppercase tracking-wider text-paper transition-colors hover:bg-accent hover:text-ink"
+                class="btn-tactile border-strong bg-ink px-5 py-2.5 font-mono text-sm uppercase tracking-wider text-paper hover:bg-accent hover:text-ink"
               >
                 Live Demo ↗
               </a>
@@ -77,7 +74,7 @@ const { Content } = await render(entry);
                 href={repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="border-strong px-5 py-2.5 font-mono text-sm uppercase tracking-wider transition-colors hover:bg-ink hover:text-paper"
+                class="btn-tactile border-strong px-5 py-2.5 font-mono text-sm uppercase tracking-wider hover:bg-surface"
               >
                 Source Code ↗
               </a>
@@ -94,7 +91,7 @@ const { Content } = await render(entry);
     <div class="mt-16 border-t-strong pt-8">
       <a
         href="/work"
-        class="inline-block border-strong px-5 py-2.5 font-mono text-sm uppercase tracking-wider transition-colors hover:bg-ink hover:text-paper"
+        class="btn-tactile inline-block border-strong px-5 py-2.5 font-mono text-sm uppercase tracking-wider hover:bg-surface"
       >
         ← Semua proyek
       </a>

@@ -8,7 +8,7 @@ const posts = await getPublishedPosts();
 const tags = getUniqueTags(posts);
 
 const filterBtn =
-  'rounded-full border-[1.5px] border-ink bg-paper px-3 py-1 font-mono text-xs uppercase tracking-wider transition-colors hover:bg-accent hover:text-ink aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:hover:bg-ink aria-pressed:hover:text-paper';
+  'btn-tactile rounded-full border-[1.5px] border-ink bg-paper px-3 py-1 font-mono text-xs uppercase tracking-wider hover:bg-accent hover:text-ink aria-pressed:bg-ink aria-pressed:text-paper aria-pressed:hover:bg-ink aria-pressed:hover:text-paper';
 ---
 
 <BaseLayout title="Blog" description="Arsip tulisan dan catatan pemikiran.">
@@ -47,37 +47,46 @@ const filterBtn =
 </BaseLayout>
 
 <script>
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('#tag-filter button'));
-  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post]'));
-  const status = document.getElementById('filter-status');
+  // Dijalankan di muat awal DAN setiap pindah halaman (ClientRouter)
+  function init() {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('#tag-filter button'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-post]'));
+    const status = document.getElementById('filter-status');
 
-  function apply(tag: string) {
-    let visible = 0;
+    // Tidak ada artikel/filter di halaman ini (mis. blog masih kosong)
+    if (buttons.length === 0) return;
 
-    items.forEach((item) => {
-      const tags: string[] = JSON.parse(item.dataset.tags ?? '[]');
-      const show = tag === '' || tags.includes(tag);
-      item.hidden = !show;
-      if (show) visible++;
-    });
+    function apply(tag: string) {
+      let visible = 0;
 
-    buttons.forEach((btn) => {
-      btn.setAttribute('aria-pressed', String((btn.dataset.tag ?? '') === tag));
-    });
+      items.forEach((item) => {
+        const tags: string[] = JSON.parse(item.dataset.tags ?? '[]');
+        const show = tag === '' || tags.includes(tag);
+        item.hidden = !show;
+        if (show) visible++;
+      });
 
-    if (status) {
-      status.textContent = tag ? `${visible} tulisan dengan tag “${tag}”` : `${visible} tulisan`;
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String((btn.dataset.tag ?? '') === tag));
+      });
+
+      if (status) {
+        status.textContent = tag ? `${visible} tulisan dengan tag “${tag}”` : `${visible} tulisan`;
+      }
+
+      const url = new URL(window.location.href);
+      if (tag) url.searchParams.set('tag', tag);
+      else url.searchParams.delete('tag');
+      // Pertahankan history.state milik router agar tombol back/forward tetap benar
+      history.replaceState(history.state, '', url);
     }
 
-    const url = new URL(window.location.href);
-    if (tag) url.searchParams.set('tag', tag);
-    else url.searchParams.delete('tag');
-    history.replaceState(null, '', url);
+    buttons.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset.tag ?? '')));
+
+    // Dukung tautan langsung, mis. /blog?tag=Catatan
+    const initial = new URLSearchParams(window.location.search).get('tag') ?? '';
+    apply(buttons.some((btn) => btn.dataset.tag === initial) ? initial : '');
   }
 
-  buttons.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset.tag ?? '')));
-
-  // Dukung tautan langsung, mis. /blog?tag=Catatan
-  const initial = new URLSearchParams(window.location.search).get('tag') ?? '';
-  apply(buttons.some((btn) => btn.dataset.tag === initial) ? initial : '');
+  document.addEventListener('astro:page-load', init);
 </script>

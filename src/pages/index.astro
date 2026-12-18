@@ -11,26 +11,29 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
 
 <BaseLayout>
   <section class="wrap py-16 md:py-28">
-    <p class="label-mono">Halo, saya</p>
-    <h1 class="mt-4 max-w-4xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
+    <p class="label-mono hero-enter" style="--i: 0">Halo, saya</p>
+    <h1
+      class="hero-enter mt-4 max-w-4xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl"
+      style="--i: 1"
+    >
       {SITE.name}<span class="text-accent">.</span>
       <span class="mt-3 block text-3xl font-medium md:text-5xl">{SITE.tagline}.</span>
     </h1>
-    <p class="mt-8 max-w-xl text-lg leading-relaxed text-muted">
+    <p class="hero-enter mt-8 max-w-xl text-lg leading-relaxed text-muted" style="--i: 2">
       Saya sedang mendalami pengembangan aplikasi web dan mobile secara fullstack. Fokusnya membangun solusi
       digital yang rapi, fungsional, dan nyaman dipakai. Prosesnya saya dokumentasikan lewat tulisan, supaya
       apa yang saya pelajari bisa dibaca ulang, termasuk oleh saya sendiri.
     </p>
-    <div class="mt-10 flex flex-wrap gap-4">
+    <div class="hero-enter mt-10 flex flex-wrap gap-4" style="--i: 3">
       <a
         href="/work"
-        class="border-strong bg-ink px-6 py-3 font-mono text-sm uppercase tracking-wider text-paper transition-colors hover:bg-accent hover:text-ink"
+        class="btn-tactile border-strong bg-ink px-6 py-3 font-mono text-sm uppercase tracking-wider text-paper hover:bg-accent hover:text-ink"
       >
         Lihat karya
       </a>
       <a
         href="/about"
-        class="border-strong px-6 py-3 font-mono text-sm uppercase tracking-wider transition-colors hover:bg-ink hover:text-paper"
+        class="btn-tactile border-strong px-6 py-3 font-mono text-sm uppercase tracking-wider hover:bg-surface"
       >
         Tentang saya
       </a>
@@ -41,13 +44,13 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
     <div class="wrap py-12 md:py-16">
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="font-display text-2xl font-bold md:text-3xl">Selected Work</h2>
-        <a href="/work" class="label-mono underline decoration-accent decoration-2 underline-offset-4 hover:text-ink">
+        <a href="/work" class="label-mono link-ink transition-colors hover:text-ink">
           Lihat semua →
         </a>
       </div>
       {
         featuredWork.length > 0 ? (
-          <ul class="list-rules mt-6 border-t-strong border-b-strong">
+          <ul class="work-list list-rules mt-6 border-t-strong border-b-strong">
             {featuredWork.map((entry) => <WorkItem entry={entry} />)}
           </ul>
         ) : (
@@ -63,7 +66,7 @@ const latestPosts = (await getPublishedPosts()).slice(0, 3);
     <div class="wrap py-12 md:py-16">
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="font-display text-2xl font-bold md:text-3xl">Latest Writing</h2>
-        <a href="/blog" class="label-mono underline decoration-accent decoration-2 underline-offset-4 hover:text-ink">
+        <a href="/blog" class="label-mono link-ink transition-colors hover:text-ink">
           Baca semua →
         </a>
       </div>
