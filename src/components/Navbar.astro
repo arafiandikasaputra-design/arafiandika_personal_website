@@ -24,10 +24,10 @@ const isActive = (href: string) =>
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
                 class:list={[
-                  'border-b-[3px] py-1 font-mono text-sm uppercase tracking-wider transition-colors',
+                  'border-b-[3px] py-1 font-mono text-sm uppercase tracking-wider',
                   active
                     ? 'border-accent font-medium text-ink'
-                    : 'border-transparent text-muted hover:border-ink hover:text-ink',
+                    : 'link-ink border-transparent text-muted transition-colors hover:text-ink',
                 ]}
               >
                 {link.label}
@@ -42,7 +42,7 @@ const isActive = (href: string) =>
     <button
       id="nav-toggle"
       type="button"
-      class="border-strong px-3 py-1.5 font-mono text-xs uppercase tracking-wider md:hidden"
+      class="btn-tactile border-strong px-3 py-1.5 font-mono text-xs uppercase tracking-wider md:hidden"
       aria-expanded="false"
       aria-controls="mobile-menu"
     >
@@ -78,23 +78,32 @@ const isActive = (href: string) =>
 </header>
 
 <script>
-  const toggle = document.getElementById('nav-toggle') as HTMLButtonElement | null;
-  const menu = document.getElementById('mobile-menu');
-  const label = document.getElementById('nav-toggle-label');
-
   function setOpen(open: boolean) {
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const label = document.getElementById('nav-toggle-label');
     if (!toggle || !menu || !label) return;
     toggle.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
     label.textContent = open ? 'Tutup' : 'Menu';
   }
 
-  toggle?.addEventListener('click', () => {
-    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-  });
+  // Dijalankan di muat awal DAN setiap selesai pindah halaman (DOM header diganti oleh router)
+  function init() {
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (!toggle || !menu) return;
 
-  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
 
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
+
+  document.addEventListener('astro:page-load', init);
+
+  // Listener global: didaftarkan sekali saja
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setOpen(false);
   });
